@@ -1,0 +1,155 @@
+.flowing-background-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.flowing-gradient-layer-1,
+.flowing-gradient-layer-2,
+.flowing-gradient-layer-3 {
+  position: absolute;
+  inset: -50%;
+  background-size: 400% 400%;
+  opacity: 0.8;
+}
+
+/* Light theme gradients */
+.flowing-gradient-layer-1 {
+  background: radial-gradient(
+      circle at 0% 0%,
+      rgba(139, 92, 246, 0.12) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(6, 182, 212, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(16, 185, 129, 0.08) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(245, 158, 11, 0.08) 0%,
+      transparent 50%
+    );
+  animation: flow1 20s ease-in-out infinite;
+}
+
+.flowing-gradient-layer-2 {
+  background: radial-gradient(
+      circle at 30% 20%,
+      rgba(99, 102, 241, 0.1) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 70% 80%,
+      rgba(14, 165, 233, 0.1) 0%,
+      transparent 45%
+    );
+  animation: flow2 25s ease-in-out infinite reverse;
+}
+
+.flowing-gradient-layer-3 {
+  background: radial-gradient(
+      circle at 50% 50%,
+      rgba(168, 85, 247, 0.08) 0%,
+      transparent 60%
+    );
+  animation: flow3 30s ease-in-out infinite;
+}
+
+/* Dark theme adjustments */
+.dark .flowing-gradient-layer-1 {
+  background: radial-gradient(
+      circle at 0% 0%,
+      rgba(139, 92, 246, 0.18) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(6, 182, 212, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(16, 185, 129, 0.12) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(245, 158, 11, 0.12) 0%,
+      transparent 50%
+    );
+}
+
+.dark .flowing-gradient-layer-2 {
+  background: radial-gradient(
+      circle at 30% 20%,
+      rgba(99, 102, 241, 0.15) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 70% 80%,
+      rgba(14, 165, 233, 0.15) 0%,
+      transparent 45%
+    );
+}
+
+.dark .flowing-gradient-layer-3 {
+  background: radial-gradient(
+      circle at 50% 50%,
+      rgba(168, 85, 247, 0.12) 0%,
+      transparent 60%
+    );
+}
+
+@keyframes flow1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(5%, 5%) scale(1.05);
+  }
+  50% {
+    transform: translate(-3%, 8%) scale(1.08);
+  }
+  75% {
+    transform: translate(-8%, -5%) scale(1.03);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes flow2 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(-5%, 3%) scale(1.1) rotate(3deg);
+  }
+  66% {
+    transform: translate(3%, -6%) scale(1.05) rotate(-2deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes flow3 {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(180deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
